@@ -1,0 +1,119 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>PG's Self Intro Chatbot</title>
+
+    <style>
+        body {
+            margin: 0;
+            font-family: Cambria;
+            background: linear-gradient(135deg, #a8edea, #fed6e3);
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            height: 100vh;
+        }
+
+        .chat-container {
+            width: 500px;
+            height: 85vh;
+            max-height: 90vh;
+            padding: 20px;
+            border-radius: 20px;
+            background: rgba(255, 255, 255, 0.8);
+            box-shadow: 0 20px 40px rgba(0,0,0,0.15);
+            display: flex;
+            flex-direction: column;
+            color: #333;
+        }
+
+        h1 {
+            text-align: center;
+            margin: 10px 0;
+            font-size: 22px;
+            color: #2c7a7b;
+        }
+
+        textarea {
+            flex: 1;
+            resize: none;
+            border-radius: 15px;
+            border: 1px solid #cbd5e0;
+            padding: 15px;
+            font-size: 14px;
+            background: #f7fafc;
+            color: #2d3748;
+            outline: none;
+            overflow-y: auto;
+        }
+
+        .input-area {
+            display: flex;
+            margin-top: 12px;
+        }
+
+        input[type="text"] {
+            flex: 1;
+            padding: 10px 15px;
+            border-radius: 25px;
+            border: 1px solid #cbd5e0;
+            font-size: 14px;
+            outline: none;
+        }
+
+        input[type="submit"] {
+            margin-left: 8px;
+            padding: 10px 20px;
+            border-radius: 25px;
+            border: none;
+            background: linear-gradient(135deg, #38b2ac, #319795);
+            color: white;
+            font-size: 14px;
+            cursor: pointer;
+            transition: 0.3s;
+        }
+
+        input[type="submit"]:hover {
+            transform: scale(1.05);
+            box-shadow: 0 5px 15px rgba(0,0,0,0.15);
+        }
+
+        .footer-msg {
+            text-align: center;
+            margin-top: 8px;
+            font-size: 13px;
+            color: #444;
+        }
+    </style>
+
+    <script>
+        function sb() {
+            let chatbox = document.getElementById("chatbox");
+            chatbox.scrollTop = chatbox.scrollHeight;
+        }
+    </script>
+</head>
+
+<body onload="sb()">
+
+    <div class="chat-container">
+        <h1>🤖 PG IntroBot</h1>
+
+        <form method="POST" style="display:flex; flex-direction:column; height:100%;">
+
+            <textarea name="chat" id="chatbox" readonly>{{chat}}</textarea>
+
+            <div class="input-area">
+                <input type="text" name="qts" placeholder="Type your question..." required />
+                <input type="submit" value="Send" />
+            </div>
+
+        </form>
+
+        <div class="footer-msg">
+            <h2>{{ msg }}</h2>
+        </div>
+    </div>
+
+</body>
+</html>
